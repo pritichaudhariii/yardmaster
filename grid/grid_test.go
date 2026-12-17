@@ -19,9 +19,10 @@ func TestWarehousePicksAreDeadEnds(t *testing.T) {
 			t.Errorf("pick %d opens onto %v, want one aisle cell", p, n)
 		}
 	}
-	// Well formed: every pick reaches every other without crossing a third.
+	// Dead ends are never on the way, so reachability is all that is left for
+	// the planning problem to be well formed.
 	for _, p := range g.Picks {
-		d := g.Distances(p, func(c Cell) bool { return false })
+		d := g.Distances(p, nil)
 		for _, q := range g.Picks {
 			if d[q] == Unreachable {
 				t.Fatalf("%d cannot reach %d", p, q)
