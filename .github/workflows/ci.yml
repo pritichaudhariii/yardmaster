@@ -1,0 +1,22 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - run: go test -race ./...
+      - run: go test ./plan -run '^$' -fuzz FuzzFleetHasNoConflicts -fuzztime 10s
+      - run: go test ./sim -run '^$' -fuzz FuzzADGExecution -fuzztime 10s
+      - run: go run ./cmd/yardmaster experiment --check
+      - run: go run ./cmd/yardmaster run -waves 3 -bus nats
