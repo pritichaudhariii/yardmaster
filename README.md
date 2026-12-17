@@ -5,6 +5,8 @@ tasks, plans a timed route for every robot, and drives the robots over NATS.
 Everything here is a simulation: the robots, the warehouse and the stalls are
 software, and no physical robot or real warehouse data was involved.
 
+![Collisions per hour: timed plan 215, timed plan with a one-tick gap 11, dependency graph with gap 0](docs/results.svg)
+
 ## The problem
 
 A space-time plan says where each robot is at every tick, and it is free of
